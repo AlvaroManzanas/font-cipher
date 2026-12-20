@@ -1,15 +1,16 @@
-# Sans AI Desktop — full documentation
+# Font Cipher — full documentation
 
 > This is the long, technical version. See [README.md](README.md) for the short
 > overview, download and install instructions.
 
 <p align="center">
-  <img src="build/screenshot.png" alt="Sans AI Desktop screenshot" width="372">
+  <img src="build/screenshot.png" alt="Font Cipher screenshot" width="372">
 </p>
 
-A standalone desktop port of **Sans AI**, the machine resistant font. It keeps
-writing readable to people while making copied text harder for AI scrapers and
-bulk collectors to use. The app runs entirely offline and ships as an AppImage,
+Font Cipher is a standalone desktop application based on **Sans AI**, the
+machine resistant font. It keeps writing readable to people while making copied
+text harder for AI scrapers and bulk collectors to use. The app runs entirely
+offline and ships as an AppImage,
 `.deb`, `.rpm`, Windows installer and portable `.exe`.
 
 > ## Disclaimer and credits
@@ -50,7 +51,7 @@ bulk collectors to use. The app runs entirely offline and ships as an AppImage,
 
 ## What it is
 
-Sans AI Desktop replaces the characters underneath your writing with a private cipher
+Font Cipher replaces the characters underneath your writing with a private cipher
 and draws the original letters back with a bundled font. A person reading the
 page, PDF or post sees normal text. A scraper that copies the characters gets a
 jumble instead.
@@ -133,7 +134,7 @@ for characters the cipher font does not contain.
 
 ## What it protects against
 
-Sans AI Desktop raises the cost of bulk text collection. It is useful for published
+Font Cipher raises the cost of bulk text collection. It is useful for published
 writing where casual scraping is the concern.
 
 It does **not** prevent:
@@ -153,11 +154,11 @@ Grab the package for your system from the repository's **Releases** page:
 
 | System | File | Notes |
 | --- | --- | --- |
-| Linux (any) | `Sans-AI-Desktop-<version>-linux-x86_64.AppImage` | No installation needed. |
-| Debian / Ubuntu | `Sans-AI-Desktop-<version>-linux-amd64.deb` | Installs a desktop entry and icon. |
-| Fedora / RHEL | `Sans-AI-Desktop-<version>-linux-x86_64.rpm` | Installs a desktop entry and icon. |
-| Windows | `Sans-AI-Desktop-Setup-<version>.exe` | Installer with Start menu and desktop shortcuts. |
-| Windows | `Sans-AI-Desktop-<version>-portable.exe` | Runs without installing. |
+| Linux (any) | `Font-Cipher-<version>-linux-x86_64.AppImage` | No installation needed. |
+| Debian / Ubuntu | `Font-Cipher-<version>-linux-amd64.deb` | Installs a desktop entry and icon. |
+| Fedora / RHEL | `Font-Cipher-<version>-linux-x86_64.rpm` | Installs a desktop entry and icon. |
+| Windows | `Font-Cipher-Setup-<version>.exe` | Installer with Start menu and desktop shortcuts. |
+| Windows | `Font-Cipher-<version>-portable.exe` | Runs without installing. |
 
 Windows builds are not code-signed yet. Windows SmartScreen may show a warning
 the first time you run the installer or the portable executable. Choose
@@ -169,31 +170,31 @@ source.
 ### Linux AppImage
 
 ```sh
-chmod +x "Sans-AI-Desktop-1.3.0-linux-x86_64.AppImage"
-"./Sans-AI-Desktop-1.3.0-linux-x86_64.AppImage"
+chmod +x "Font-Cipher-1.3.0-linux-x86_64.AppImage"
+"./Font-Cipher-1.3.0-linux-x86_64.AppImage"
 ```
 
 If FUSE is not available:
 
 ```sh
-"./Sans-AI-Desktop-1.3.0-linux-x86_64.AppImage" --appimage-extract-and-run
+"./Font-Cipher-1.3.0-linux-x86_64.AppImage" --appimage-extract-and-run
 ```
 
 ### Debian / Ubuntu
 
 ```sh
-sudo apt install "./Sans-AI-Desktop-1.3.0-linux-amd64.deb"
+sudo apt install "./Font-Cipher-1.3.0-linux-amd64.deb"
 ```
 
 ### Fedora / RHEL
 
 ```sh
-sudo dnf install "./Sans-AI-Desktop-1.3.0-linux-x86_64.rpm"
+sudo dnf install "./Font-Cipher-1.3.0-linux-x86_64.rpm"
 ```
 
 ### Windows
 
-Run `Sans-AI-Desktop-Setup-1.3.0.exe` and follow the installer. The portable executable
+Run `Font-Cipher-Setup-1.3.0.exe` and follow the installer. The portable executable
 needs no installation.
 
 ### Tray behaviour
@@ -241,7 +242,7 @@ are build-time tools.
 
 ```sh
 git clone <your-repository-url>
-cd Sans-AI-Desktop
+cd font-cipher
 
 npm ci          # or: npm install
 npm test
@@ -363,7 +364,7 @@ The workflow then:
 3. Builds the NSIS installer and portable `.exe` on `windows-latest`.
 4. Smoke-tests the packaged AppImage under Xvfb.
 5. Uploads all packages as build artifacts.
-6. Creates a GitHub Release titled `Sans AI Desktop <version> (Unofficial)` with
+6. Creates a GitHub Release titled `Font Cipher <version> (Unofficial)` with
    the notes from `.github/release-notes/<tag>.md` and attaches the packages.
 
 You can also run the workflow manually from the **Actions** tab. Manual runs
@@ -420,7 +421,7 @@ desktop/
 ### How the pieces fit together
 
 - `electron/main.js` creates the main and help windows, registers the privileged
-  `sansai://` protocol that serves the built renderer, owns the tray and
+  `fontcipher://` protocol that serves the built renderer, owns the tray and
   application menu, and handles clipboard and save-file IPC.
 - `electron/preload.js` exposes a minimal `window.desktop` API with
   `contextIsolation` and `sandbox` enabled. The renderer has no Node access.
@@ -436,8 +437,8 @@ desktop/
 
 Everything is stored locally in the Electron profile:
 
-- Linux: `~/.config/Sans AI`
-- Windows: `%APPDATA%\Sans AI`
+- Linux: `~/.config/Font Cipher`
+- Windows: `%APPDATA%\Font Cipher`
 
 The app pins this folder explicitly so the profile survives display-name
 changes. It contains settings, drafts and the last result. Nothing is uploaded.
@@ -449,7 +450,7 @@ changes. It contains settings, drafts and the last result. Nothing is uploaded.
   `sandbox: true`.
 - A strict Content Security Policy allows only local scripts, styles, fonts and
   images.
-- The custom `sansai://bundle` protocol only serves files from the bundled
+- The custom `fontcipher://bundle` protocol only serves files from the bundled
   `dist/` directory.
 - Clipboard and file access go through small, validated IPC handlers.
 
@@ -458,7 +459,7 @@ changes. It contains settings, drafts and the last result. Nothing is uploaded.
 **The AppImage will not start / FUSE missing**
 
 ```sh
-"./Sans-AI-Desktop-1.3.0-linux-x86_64.AppImage" --appimage-extract-and-run
+"./Font-Cipher-1.3.0-linux-x86_64.AppImage" --appimage-extract-and-run
 ```
 
 **No tray icon on Linux**

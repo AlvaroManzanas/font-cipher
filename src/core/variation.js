@@ -42,7 +42,7 @@ export function variationFamily(code, fontStyle = "regular") {
   assertCode(code);
   const suffix =
     fontStyle === "regular" ? "" : fontStyle[0].toUpperCase() + fontStyle.slice(1);
-  return `SansAI${fnv1a(`sans-ai-family:${code}`)
+  return `FontCipher${fnv1a(`sans-ai-family:${code}`)
     .toString(16)
     .toUpperCase()
     .padStart(8, "0")}${fnv1a(`${code}:sans-ai`).toString(16).toUpperCase().padStart(8, "0")}${suffix}`;

@@ -81,7 +81,7 @@ export async function combine(text, { fontStyle = "screenplay", variation } = {}
   const family =
     variation !== undefined
       ? variationFamily(variation, style)
-      : `SansAI${crypto.randomUUID().replaceAll("-", "")}`;
+      : `FontCipher${crypto.randomUUID().replaceAll("-", "")}`;
   const template = await loadTemplate(style);
   return combineWithTemplate(text, template, {
     random: randomBelow,

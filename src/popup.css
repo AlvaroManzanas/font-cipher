@@ -1,11 +1,11 @@
-/* Sans AI popup: minimal redesign (Figma "Sans AI — minimal redesign"). Paper, ink and one signal red on a dot grid, with Original, Arctic and Petal palettes. */
-@font-face{font-family:"Sans AI Mono";src:url("/fonts/cipher-template-screenplay.ttf") format("truetype");font-display:swap}
-@font-face{font-family:"Sans AI Wordmark";src:url("/fonts/cipher-template-manuscript.ttf") format("truetype");font-display:block}
-@font-face{font-family:"Sans AI Serif";src:url("/fonts/fallback-scientific.ttf") format("truetype");font-display:swap}
-@font-face{font-family:"Sans AI Sans";src:url("/fonts/fallback-manuscript.ttf") format("truetype");font-display:swap}
-:root{color-scheme:light;--paper:#f4efea;--ink:#141414;--red:#e8232b;--red-dark:#c71d24;--accent:var(--red);--grey:#8a8580;--muted:#6f6a65;--rule:#14141426;--display:#141414;--display-ink:#f4efea;--display-border:transparent;--hover:#1414140d;--code:#8d8d90;--wordmark:var(--red);--mono:"Sans AI Mono",ui-monospace,Menlo,Consolas,monospace;--control-size:44px}
-:root[data-theme=arctic]{color-scheme:dark;--paper:#00171f;--ink:#f0f7f4;--red:#00a8e8;--red-dark:#007ea7;--accent:#ffc300;--grey:#8bb6c6;--muted:#aacbd6;--rule:#f0f7f426;--display:#001017;--display-ink:#f0f7f4;--display-border:#f0f7f433;--hover:#f0f7f414;--code:#8bb6c6;--wordmark:#ffc300;--mono:"Sans AI Serif","Liberation Serif",Georgia,serif}
-:root[data-theme=petal]{color-scheme:light;--paper:#fdfdcb;--ink:#4a1c34;--red:#b23a6c;--red-dark:#8f2c55;--accent:#e27396;--grey:#8b5b70;--muted:#6e4054;--rule:#4a1c3426;--display:#4a1c34;--display-ink:#fdfdcb;--display-border:transparent;--hover:#c54c8214;--code:#a87890;--wordmark:#c54c82;--mono:"Sans AI Sans",Carlito,"Segoe UI",sans-serif}
+/* Font Cipher popup: minimal redesign (based on the Sans AI design). Paper, ink and one signal red on a dot grid, with Original, Arctic and Petal palettes. */
+@font-face{font-family:"Font Cipher Mono";src:url("/fonts/cipher-template-screenplay.ttf") format("truetype");font-display:swap}
+@font-face{font-family:"Font Cipher Wordmark";src:url("/fonts/cipher-template-manuscript.ttf") format("truetype");font-display:block}
+@font-face{font-family:"Font Cipher Serif";src:url("/fonts/fallback-scientific.ttf") format("truetype");font-display:swap}
+@font-face{font-family:"Font Cipher Sans";src:url("/fonts/fallback-manuscript.ttf") format("truetype");font-display:swap}
+:root{color-scheme:light;--paper:#f4efea;--ink:#141414;--red:#e8232b;--red-dark:#c71d24;--accent:var(--red);--grey:#8a8580;--muted:#6f6a65;--rule:#14141426;--display:#141414;--display-ink:#f4efea;--display-border:transparent;--hover:#1414140d;--code:#8d8d90;--wordmark:var(--red);--mono:"Font Cipher Mono",ui-monospace,Menlo,Consolas,monospace;--control-size:44px}
+:root[data-theme=arctic]{color-scheme:dark;--paper:#00171f;--ink:#f0f7f4;--red:#00a8e8;--red-dark:#007ea7;--accent:#ffc300;--grey:#8bb6c6;--muted:#aacbd6;--rule:#f0f7f426;--display:#001017;--display-ink:#f0f7f4;--display-border:#f0f7f433;--hover:#f0f7f414;--code:#8bb6c6;--wordmark:#ffc300;--mono:"Font Cipher Serif","Liberation Serif",Georgia,serif}
+:root[data-theme=petal]{color-scheme:light;--paper:#fdfdcb;--ink:#4a1c34;--red:#b23a6c;--red-dark:#8f2c55;--accent:#e27396;--grey:#8b5b70;--muted:#6e4054;--rule:#4a1c3426;--display:#4a1c34;--display-ink:#fdfdcb;--display-border:transparent;--hover:#c54c8214;--code:#a87890;--wordmark:#c54c82;--mono:"Font Cipher Sans",Carlito,"Segoe UI",sans-serif}
 *{box-sizing:border-box}
 html{background:var(--paper)}
 body{margin:0 auto;width:100%;max-width:828px;min-height:100vh;background-color:var(--paper);color:var(--ink);font:13px/1.5 var(--mono)}
@@ -30,7 +30,7 @@ body.desktop{padding-bottom:8px}
 
 /* Masthead */
 .masthead{display:flex;justify-content:space-between;align-items:center;padding:14px 20px 0}
-.wordmark{margin:0;font:400 20px/1.2 "Sans AI Wordmark",var(--mono);letter-spacing:.06em;color:var(--wordmark)}
+.wordmark{margin:0;font:400 20px/1.2 "Font Cipher Wordmark",var(--mono);letter-spacing:.06em;color:var(--wordmark)}
 .tag{display:inline-flex;align-items:center;gap:8px;color:var(--grey);font-size:10px}
 .signal{width:6px;height:6px;border-radius:50%;background:var(--accent)}
 

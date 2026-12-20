@@ -1,4 +1,4 @@
-# Font cipher
+# Font Cipher
 
 <p align="center">
   <img src="build/screenshot.png" alt="" width="372">
@@ -46,11 +46,11 @@ Get the package for your system from the repository's **Releases** page.
 
 | System | File |
 | --- | --- |
-| Linux (any) | `Sans-AI-Desktop-<version>-linux-x86_64.AppImage` |
-| Debian / Ubuntu | `Sans-AI-Desktop-<version>-linux-amd64.deb` |
-| Fedora / RHEL | `Sans-AI-Desktop-<version>-linux-x86_64.rpm` |
-| Windows | `Sans-AI-Desktop-Setup-<version>.exe` |
-| Windows (portable) | `Sans-AI-Desktop-<version>-portable.exe` |
+| Linux (any) | `Font-Cipher-<version>-linux-x86_64.AppImage` |
+| Debian / Ubuntu | `Font-Cipher-<version>-linux-amd64.deb` |
+| Fedora / RHEL | `Font-Cipher-<version>-linux-x86_64.rpm` |
+| Windows | `Font-Cipher-Setup-<version>.exe` |
+| Windows (portable) | `Font-Cipher-<version>-portable.exe` |
 
 Windows builds are not code-signed yet. SmartScreen may warn the first time you
 run one; choose **More info → Run anyway** if you trust the build, or build it
@@ -61,8 +61,8 @@ yourself from source.
 **Linux AppImage**
 
 ```sh
-chmod +x "Sans-AI-Desktop-1.3.0-linux-x86_64.AppImage"
-"./Sans-AI-Desktop-1.3.0-linux-x86_64.AppImage"
+chmod +x "Font-Cipher-1.3.0-linux-x86_64.AppImage"
+"./Font-Cipher-1.3.0-linux-x86_64.AppImage"
 ```
 
 If FUSE is unavailable, add `--appimage-extract-and-run`.
@@ -70,18 +70,18 @@ If FUSE is unavailable, add `--appimage-extract-and-run`.
 **Debian / Ubuntu**
 
 ```sh
-sudo apt install "./Sans-AI-Desktop-1.3.0-linux-amd64.deb"
+sudo apt install "./Font-Cipher-1.3.0-linux-amd64.deb"
 ```
 
 **Fedora / RHEL**
 
 ```sh
-sudo dnf install "./Sans-AI-Desktop-1.3.0-linux-x86_64.rpm"
+sudo dnf install "./Font-Cipher-1.3.0-linux-x86_64.rpm"
 ```
 
 **Windows**
 
-Run `Sans-AI-Desktop-Setup-1.3.0.exe` and follow the installer. The portable
+Run `Font-Cipher-Setup-1.3.0.exe` and follow the installer. The portable
 executable needs no installation.
 
 On Linux and Windows, closing the window hides the app to the system tray. Click
@@ -93,13 +93,13 @@ GNOME users may need the AppIndicator extension.
 
 - No network client, accounts, telemetry, analytics or uploads.
 - Everything is processed locally and stored in the Electron profile
-  (`~/.config/Sans AI` on Linux, `%APPDATA%\Sans AI` on Windows).
+  (`~/.config/Font Cipher` on Linux, `%APPDATA%\Font Cipher` on Windows).
 - The renderer runs sandboxed with `contextIsolation` and no Node access.
 - A strict Content Security Policy allows only local resources.
 
 ## Limitations
 
-Sans AI raises the cost of bulk text collection. It does **not** prevent
+Font Cipher raises the cost of bulk text collection. It does **not** prevent
 screenshots, OCR, retyping, a reader that knows the cipher, or access to a source
 you publish yourself. It is not a DRM system or a confidentiality tool. Do not
 use it for secrets.
@@ -113,7 +113,7 @@ headers, footers and some advanced layout are not carried over. Save legacy
 **AppImage will not start (FUSE missing)**
 
 ```sh
-"./Sans-AI-Desktop-1.3.0-linux-x86_64.AppImage" --appimage-extract-and-run
+"./Font-Cipher-1.3.0-linux-x86_64.AppImage" --appimage-extract-and-run
 ```
 
 **No tray icon on Linux** — install StatusNotifier/AppIndicator support for your
@@ -134,7 +134,7 @@ Requires Node.js 22 or newer and npm.
 
 ```sh
 git clone <your-repository-url>
-cd Sans-AI-Desktop
+cd font-cipher
 
 npm ci
 npm test

@@ -59,7 +59,7 @@ jobs:
           app="$(find release -maxdepth 1 -name '*.AppImage' -print -quit)"
           test -n "$app"
           chmod +x "$app"
-          export SANS_AI_SMOKE="$PWD/release/smoke.png"
+          export FONT_CIPHER_SMOKE="$PWD/release/smoke.png"
           xvfb-run --auto-servernum --server-args="-screen 0 1280x1024x24" \
             "$app" --no-sandbox --disable-gpu
           node -e '
@@ -163,7 +163,7 @@ jobs:
       - name: Create release
         uses: softprops/action-gh-release@v2
         with:
-          name: "Sans AI Desktop ${{ steps.version.outputs.short }} (Unofficial)"
+          name: "Font Cipher ${{ steps.version.outputs.short }} (Unofficial)"
           body_path: ".github/release-notes/${{ github.ref_name }}.md"
           files: artifacts/*
           fail_on_unmatched_files: true

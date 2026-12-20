@@ -74,16 +74,16 @@ const mathFallback = await readFont("fallback-math.ttf");
   const a = variationRandom(code);
   const b = variationRandom(code);
   assert(a(1000) === b(1000), "variation random is deterministic");
-  assert(variationFamily(code).startsWith("SansAI"), "variation family format");
+  assert(variationFamily(code).startsWith("FontCipher"), "variation family format");
   const shaped = variationFamily(code, "italic");
   assert(shaped.endsWith("Italic"), "variation family style suffix");
 }
 
 {
-  const text = "Hello, world! This is a Sans AI test \u2014 with curly quotes and an emoji \uD83D\uDE00.";
+  const text = "Hello, world! This is a Font Cipher test \u2014 with curly quotes and an emoji \uD83D\uDE00.";
   const first = await combineWithTemplate(text, screenplayTemplate, {
     random: variationRandom(createVariationCode()),
-    family: "SansAItestregular"
+    family: "FontCipherTestRegular"
   });
   assert(first.font.length > 1000, "font bytes generated");
   const parsed = fontkit.create(first.font);
@@ -137,7 +137,7 @@ const mathFallback = await readFont("fallback-math.ttf");
       bytes,
       {
         random: variationRandom(createVariationCode()),
-        family: `SansAItest${label}`,
+        family: `FontCipherTest${label}`,
         fontStyle: label,
         fallback: fallbacks[label]
       }
@@ -258,7 +258,7 @@ function zip(files) {
 <w:body>
   <w:p><w:pPr><w:jc w:val="center"/><w:spacing w:after="120"/></w:pPr><w:r><w:rPr><w:b/><w:sz w:val="24"/></w:rPr><w:t>FADE IN:</w:t></w:r></w:p>
   <w:p><w:r><w:rPr><w:i/></w:rPr><w:t xml:space="preserve">INT. WRITERS ROOM - DAY</w:t></w:r></w:p>
-  <w:p><w:pPr><w:ind w:firstLine="720"/></w:pPr><w:r><w:t>A writer protects a screenplay with Sans AI.</w:t></w:r></w:p>
+  <w:p><w:pPr><w:ind w:firstLine="720"/></w:pPr><w:r><w:t>A writer protects a screenplay with Font Cipher.</w:t></w:r></w:p>
   <w:p><w:r><w:br w:type="page"/></w:r><w:r><w:t>SECOND PAGE</w:t></w:r></w:p>
 </w:body></w:document>`;
   const stylesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
@@ -445,4 +445,4 @@ function zip(files) {
   assert(protectedPdf.coverage.substituted > 10, "pdf overlay coverage");
 }
 
-console.log("Sans AI Desktop core tests passed");
+console.log("Font Cipher core tests passed");

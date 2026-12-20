@@ -226,7 +226,7 @@ function sanitizeStream(context, stream) {
   try {
     decoded = decodeStream(stream);
   } catch {
-    throw new Error("This PDF uses a text format Sans AI Desktop can’t read without rebuilding it.");
+    throw new Error("This PDF uses a text format Font Cipher can’t read without rebuilding it.");
   }
   const { data, removed } = stripTextBlocks(decoded);
   if (!removed) return { stream, removed: 0 };
@@ -316,7 +316,7 @@ export async function protectPdf(
   {
     random = randomBelow,
     variation,
-    title = "Sans AI Desktop",
+    title = "Font Cipher",
     fallbackFont,
     fallbackFonts = fallbackFont ? { regular: fallbackFont } : {},
     fallbackStandard = StandardFonts.Courier,
@@ -487,8 +487,8 @@ export async function protectPdf(
   }
   if (!sourcePdf) {
     pdf.setTitle(title);
-    pdf.setProducer("Sans AI Desktop");
-    pdf.setCreator("Sans AI Desktop");
+    pdf.setProducer("Font Cipher");
+    pdf.setCreator("Font Cipher");
   }
   return {
     bytes: await pdf.save({ useObjectStreams: true }),

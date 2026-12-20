@@ -53,7 +53,7 @@ export function readStoredResult(value) {
   const safeFallback =
     typeof fallback === "string" && /^[a-zA-Z0-9,"'\- ]+$/.test(fallback) ? fallback : "monospace";
   if (![input, encoded, font, css].every((field) => typeof field === "string")) return undefined;
-  if (typeof family !== "string" || !/^SansAI[a-zA-Z0-9]+$/.test(family) || filename !== `${family}.ttf`) {
+  if (typeof family !== "string" || !/^(?:FontCipher|SansAI)[a-zA-Z0-9]+$/.test(family) || filename !== `${family}.ttf`) {
     return undefined;
   }
   if (!font.length || !/^[A-Za-z0-9+/]*={0,2}$/.test(font) || font.length % 4) return undefined;

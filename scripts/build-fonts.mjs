@@ -19,8 +19,8 @@ const SUFFIXES = { regular: "", bold: "-Bold", italic: "-Italic", bolditalic: "-
 
 const PRESETS = {
   scientific: {
-    family: "Sans AI Scientific",
-    postScriptName: "SansAIScientific",
+    family: "Font Cipher Scientific",
+    postScriptName: "FontCipherScientific",
     fixedPitch: false,
     files: {
       regular: "/usr/share/fonts/liberation-serif-fonts/LiberationSerif-Regular.ttf",
@@ -30,8 +30,8 @@ const PRESETS = {
     }
   },
   manuscript: {
-    family: "Sans AI Manuscript",
-    postScriptName: "SansAIManuscript",
+    family: "Font Cipher Manuscript",
+    postScriptName: "FontCipherManuscript",
     fixedPitch: false,
     files: {
       regular: "/usr/share/fonts/google-carlito-fonts/Carlito-Regular.ttf",
@@ -41,8 +41,8 @@ const PRESETS = {
     }
   },
   screenplay: {
-    family: "Sans AI Screenplay",
-    postScriptName: "SansAIScreenplay",
+    family: "Font Cipher Screenplay",
+    postScriptName: "FontCipherScreenplay",
     fixedPitch: true,
     files: {
       regular: "/usr/share/fonts/liberation-mono-fonts/LiberationMono-Regular.ttf",

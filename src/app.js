@@ -593,13 +593,13 @@ async function convertPdf(file) {
     ]);
     const base = file.name.replace(/\.(pdf|docx)$/i, "");
     const { bytes, coverage, preserved } = await protectPdf(pages, templates.regular, {
-      title: `${base} (Sans AI Desktop)`,
+      title: `${base} (Font Cipher)`,
       templates,
       fallbackFonts,
       mathFont,
       sourcePdf: isPdf(file) ? data : undefined
     });
-    const filename = `${base} - Sans AI Desktop.pdf`;
+    const filename = `${base} - Font Cipher.pdf`;
     currentPdf = { bytes, filename, fontStyle };
     const readable = coverage.unsupported
       ? ` ${plural(coverage.unsupported, "character")} the font doesn\u2019t cover yet (rare symbols) ${

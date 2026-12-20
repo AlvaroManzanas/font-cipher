@@ -50,8 +50,8 @@ const pdf = await PDFDocument.create({ updateMetadata: false });
 pdf.registerFontkit(fontkit);
 pdf.setTitle("A study of café symbols: Ω ∑ — and more");
 pdf.setAuthor("Ada Lovelace");
-pdf.setSubject("Sans AI Desktop visual check");
-pdf.setKeywords(["sans ai", "pdf", "test"]);
+pdf.setSubject("Font Cipher visual check");
+pdf.setKeywords(["font cipher", "pdf", "test"]);
 pdf.setCreator("Test suite");
 pdf.setProducer("Test suite");
 

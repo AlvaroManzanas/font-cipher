@@ -15,8 +15,8 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { pathToFileURL } = require("node:url");
 
-const SCHEME = "sansai";
-const APP_ID = "au.edu.rmit.sansai";
+const SCHEME = "fontcipher";
+const APP_ID = "com.amanzanas.font-cipher";
 const ORIGIN = `${SCHEME}://bundle`;
 const RENDERER_DIR = path.join(__dirname, "..", "dist");
 const ICON = path.join(__dirname, "..", "build", "icon.png");
@@ -24,8 +24,20 @@ const TRAY_ICON = path.join(RENDERER_DIR, "tray.png");
 const DEFAULT_ZOOM_FACTOR = 1.2;
 
 // Keep the profile directory stable even if the product display name changes,
-// so drafts and settings survive upgrades.
-app.setPath("userData", path.join(app.getPath("appData"), "Sans AI"));
+// so drafts and settings survive upgrades. The old Sans AI folder is carried
+// over when upgrading from the previous brand.
+const PROFILE_NAME = "Font Cipher";
+const LEGACY_PROFILE_NAME = "Sans AI";
+const PROFILE_DIR = path.join(app.getPath("appData"), PROFILE_NAME);
+const LEGACY_PROFILE_DIR = path.join(app.getPath("appData"), LEGACY_PROFILE_NAME);
+if (!fs.existsSync(PROFILE_DIR) && fs.existsSync(LEGACY_PROFILE_DIR)) {
+  try {
+    fs.renameSync(LEGACY_PROFILE_DIR, PROFILE_DIR);
+  } catch (error) {
+    console.error("Could not migrate the previous profile:", error);
+  }
+}
+app.setPath("userData", PROFILE_DIR);
 
 protocol.registerSchemesAsPrivileged([
   {
@@ -122,7 +134,7 @@ async function runInteractionTest(win, pdfBase64, typeface) {
       $("web-typeface").dispatchEvent(new Event("change", { bubbles: true }));
     }
     const input = $("input");
-    input.value = "The quick brown fox jumps over the lazy dog. Hello, Sans AI.";
+    input.value = "The quick brown fox jumps over the lazy dog. Hello, Font Cipher.";
     input.dispatchEvent(new Event("input", { bubbles: true }));
     $("obfuscate").click();
     await waitFor(() => !$("obfuscate").disabled && $("status").textContent && !$("status").textContent.startsWith("Obscuring"));
@@ -188,7 +200,7 @@ function createMainWindow() {
     minWidth: 380,
     minHeight: 620,
     show: false,
-    title: "Sans AI Desktop",
+    title: "Font Cipher",
     backgroundColor: "#f4efea",
     icon: ICON,
     autoHideMenuBar: true,
@@ -216,7 +228,7 @@ function createMainWindow() {
   });
   mainWindow.loadURL(`${ORIGIN}/index.html`);
 
-  const smoke = process.env.SANS_AI_SMOKE;
+  const smoke = process.env.FONT_CIPHER_SMOKE;
   if (smoke) {
     mainWindow.webContents.on("console-message", (event) => {
       if (event.level === "error" || event.level === "warning") {
@@ -240,8 +252,8 @@ function createMainWindow() {
           text: document.body.innerText.slice(0, 600),
           desktop: Object.keys(window.desktop ?? {}),
           fonts: [...document.fonts].map((font) => ({ family: font.family, status: font.status })),
-          monoLoaded: document.fonts.check('12px "Sans AI Mono"'),
-          wordmarkLoaded: document.fonts.check('20px "Sans AI Wordmark"'),
+          monoLoaded: document.fonts.check('12px "Font Cipher Mono"'),
+          wordmarkLoaded: document.fonts.check('20px "Font Cipher Wordmark"'),
           height: document.documentElement.scrollHeight,
           width: document.documentElement.scrollWidth,
           panels: ["social", "web", "pdf"].map((name) => ({
@@ -249,13 +261,13 @@ function createMainWindow() {
             hidden: document.getElementById("panel-" + name)?.hidden
           }))
         }))()`);
-        if (process.env.SANS_AI_E2E) {
-          const pdfPath = process.env.SANS_AI_E2E_PDF;
+        if (process.env.FONT_CIPHER_E2E) {
+          const pdfPath = process.env.FONT_CIPHER_E2E_PDF;
           const pdfBase64 = pdfPath ? fs.readFileSync(pdfPath).toString("base64") : "";
           report.interactions = await runInteractionTest(
             mainWindow,
             pdfBase64,
-            process.env.SANS_AI_E2E_TYPEFACE
+            process.env.FONT_CIPHER_E2E_TYPEFACE
           );
           openHelp();
           await new Promise((resolve) => {
@@ -288,10 +300,10 @@ function createMainWindow() {
         fs.writeFileSync(smoke.replace(/\.png$/i, ".json"), JSON.stringify(report, null, 2));
         const image = await mainWindow.webContents.capturePage();
         fs.writeFileSync(smoke, image.toPNG());
-        console.log(`Sans AI Desktop smoke screenshot: ${smoke}`);
+        console.log(`Font Cipher smoke screenshot: ${smoke}`);
         console.log(JSON.stringify(report, null, 2));
       } catch (error) {
-        console.error("Sans AI Desktop smoke test failed:", error);
+        console.error("Font Cipher smoke test failed:", error);
         process.exitCode = 1;
       } finally {
         app.quit();
@@ -312,7 +324,7 @@ function openHelp() {
     minWidth: 360,
     minHeight: 480,
     parent: mainWindow ?? undefined,
-    title: "Sans AI Desktop Help",
+    title: "Font Cipher Help",
     backgroundColor: "#f4efea",
     icon: ICON,
     autoHideMenuBar: true,
@@ -342,7 +354,7 @@ function openAbout() {
     minWidth: 420,
     minHeight: 420,
     parent: mainWindow ?? undefined,
-    title: "About Sans AI Desktop",
+    title: "About Font Cipher",
     backgroundColor: "#f4efea",
     icon: ICON,
     autoHideMenuBar: true,
@@ -396,12 +408,12 @@ function updateTrayMenu() {
   tray.setContextMenu(
     Menu.buildFromTemplate([
       {
-        label: visible ? "Hide Sans AI Desktop" : "Open Sans AI Desktop",
+        label: visible ? "Hide Font Cipher" : "Open Font Cipher",
         click: visible ? hideMainWindow : showMainWindow
       },
-      { label: "Sans AI Desktop Help", click: openHelp },
+      { label: "Font Cipher Help", click: openHelp },
       { type: "separator" },
-      { label: "Quit Sans AI Desktop", click: quitApp }
+      { label: "Quit Font Cipher", click: quitApp }
     ])
   );
 }
@@ -414,11 +426,11 @@ function createTray() {
     if (image.isEmpty()) throw new Error(`No tray icon at ${TRAY_ICON}`);
     tray = new Tray(image);
   } catch (error) {
-    console.error("Sans AI Desktop could not create the tray icon:", error);
+    console.error("Font Cipher could not create the tray icon:", error);
     tray = null;
     return;
   }
-  tray.setToolTip("Sans AI Desktop \u2014 still running in the background");
+  tray.setToolTip("Font Cipher \u2014 still running in the background");
   tray.on("click", toggleMainWindow);
   updateTrayMenu();
 }
@@ -428,9 +440,9 @@ function createMenu() {
     {
       label: "File",
       submenu: [
-        { label: "Hide Sans AI Desktop", click: hideMainWindow },
+        { label: "Hide Font Cipher", click: hideMainWindow },
         { type: "separator" },
-        { label: "Quit Sans AI Desktop", accelerator: "CmdOrCtrl+Q", click: quitApp }
+        { label: "Quit Font Cipher", accelerator: "CmdOrCtrl+Q", click: quitApp }
       ]
     },
     {
@@ -464,9 +476,9 @@ function createMenu() {
     {
       label: "Help",
       submenu: [
-        { label: "Sans AI Desktop Help", accelerator: "F1", click: openHelp },
+        { label: "Font Cipher Help", accelerator: "F1", click: openHelp },
         {
-          label: "About Sans AI Desktop",
+          label: "About Font Cipher",
           click: openAbout
         }
       ]
@@ -497,18 +509,18 @@ ipcMain.handle("file:save", async (event, options) => {
   const defaultPath =
     typeof options?.defaultPath === "string" && options.defaultPath ? options.defaultPath : undefined;
 
-  if (process.env.SANS_AI_TEST_SAVE_DIR) {
-    await fs.promises.mkdir(process.env.SANS_AI_TEST_SAVE_DIR, { recursive: true });
+  if (process.env.FONT_CIPHER_TEST_SAVE_DIR) {
+    await fs.promises.mkdir(process.env.FONT_CIPHER_TEST_SAVE_DIR, { recursive: true });
     const filePath = path.join(
-      process.env.SANS_AI_TEST_SAVE_DIR,
-      path.basename(defaultPath ?? "sans-ai-output")
+      process.env.FONT_CIPHER_TEST_SAVE_DIR,
+      path.basename(defaultPath ?? "font-cipher-output")
     );
     await fs.promises.writeFile(filePath, Buffer.from(data, encoding));
     return { canceled: false, filePath };
   }
 
   const { canceled, filePath } = await dialog.showSaveDialog(win, {
-    title: options?.title ?? "Save Sans AI Desktop file",
+    title: options?.title ?? "Save Font Cipher file",
     defaultPath,
     filters,
     properties: ["createDirectory", "showOverwriteConfirmation"]

@@ -114,7 +114,7 @@ export function fontFaceCss(family, source, fallback = "monospace") {
 }
 
 export function webSnippet(family, encoded, fontBase64, fallback = "monospace") {
-  if (typeof family !== "string" || !/^SansAI[a-zA-Z0-9]+$/.test(family)) {
+  if (typeof family !== "string" || !/^(?:FontCipher|SansAI)[a-zA-Z0-9]+$/.test(family)) {
     throw new Error("Invalid font family");
   }
   return `<style>${fontFaceCss(family, `data:font/ttf;base64,${fontBase64}`, fallback)}</style><div class="${family}" style="${textRules(family, fallback)}">${escapeHTML(encoded)}</div>`;
@@ -130,7 +130,7 @@ export function combineWithTemplate(
   if (variation !== undefined && (typeof variation !== "string" || !VARIATION_PATTERN.test(variation))) {
     throw new Error("Invalid variation code");
   }
-  if (typeof family !== "string" || !/^SansAI[a-zA-Z0-9]+$/.test(family)) {
+  if (typeof family !== "string" || !/^(?:FontCipher|SansAI)[a-zA-Z0-9]+$/.test(family)) {
     throw new Error("Invalid font family");
   }
   const privateUse = privateUseCodePoints(text);
@@ -162,6 +162,6 @@ export function combineWithTemplate(
     glyphCount: map.size,
     coverage: measureCoverage(text, map),
     html,
-    document: `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sans AI Desktop text</title>${html}</html>`
+    document: `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Font Cipher text</title>${html}</html>`
   };
 }
