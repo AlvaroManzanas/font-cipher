@@ -6,7 +6,7 @@ export const RESULT_KEY = "latestResult";
 export const DRAFT_KEY = "draftText";
 export const VARIATIONS_KEY = "variations";
 export const MODE_KEY = "mode";
-export const MODES = ["social", "web", "pdf"];
+export const MODES = ["social", "web", "markdown", "pdf"];
 export const STORAGE_VERSION = 1;
 export const VARIATIONS_VERSION = 2;
 

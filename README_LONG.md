@@ -170,31 +170,31 @@ source.
 ### Linux AppImage
 
 ```sh
-chmod +x "Font-Cipher-1.3.0-linux-x86_64.AppImage"
-"./Font-Cipher-1.3.0-linux-x86_64.AppImage"
+chmod +x "Font-Cipher-1.4.0-linux-x86_64.AppImage"
+"./Font-Cipher-1.4.0-linux-x86_64.AppImage"
 ```
 
 If FUSE is not available:
 
 ```sh
-"./Font-Cipher-1.3.0-linux-x86_64.AppImage" --appimage-extract-and-run
+"./Font-Cipher-1.4.0-linux-x86_64.AppImage" --appimage-extract-and-run
 ```
 
 ### Debian / Ubuntu
 
 ```sh
-sudo apt install "./Font-Cipher-1.3.0-linux-amd64.deb"
+sudo apt install "./Font-Cipher-1.4.0-linux-amd64.deb"
 ```
 
 ### Fedora / RHEL
 
 ```sh
-sudo dnf install "./Font-Cipher-1.3.0-linux-x86_64.rpm"
+sudo dnf install "./Font-Cipher-1.4.0-linux-x86_64.rpm"
 ```
 
 ### Windows
 
-Run `Font-Cipher-Setup-1.3.0.exe` and follow the installer. The portable executable
+Run `Font-Cipher-Setup-1.4.0.exe` and follow the installer. The portable executable
 needs no installation.
 
 ### Tray behaviour
@@ -344,17 +344,17 @@ automatically.
 ### Cut a release
 
 The current release is **1.3**. In `package.json` it is written in full semver
-form as `1.3.0`, because electron-builder requires three version parts. The tag
-may be `v1.3` or `v1.3.0`; both are treated as the same version by the workflow.
+form as `1.4.0`, because electron-builder requires three version parts. The tag
+may be `v1.4` or `v1.4.0`; both are treated as the same version by the workflow.
 Add the release notes at `.github/release-notes/<tag>.md` (for example
-`.github/release-notes/v1.3.md`); the filename must match the tag exactly.
+`.github/release-notes/v1.4.md`); the filename must match the tag exactly.
 
 ```sh
 npm version patch --no-git-tag-version   # only if bumping
 git add package.json package-lock.json
-git commit -m "Release 1.3.0"
-git tag v1.3
-git push origin main v1.3
+git commit -m "Release 1.4.0"
+git tag v1.4
+git push origin main v1.4
 ```
 
 The workflow then:
@@ -459,7 +459,7 @@ changes. It contains settings, drafts and the last result. Nothing is uploaded.
 **The AppImage will not start / FUSE missing**
 
 ```sh
-"./Font-Cipher-1.3.0-linux-x86_64.AppImage" --appimage-extract-and-run
+"./Font-Cipher-1.4.0-linux-x86_64.AppImage" --appimage-extract-and-run
 ```
 
 **No tray icon on Linux**

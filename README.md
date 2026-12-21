@@ -61,8 +61,8 @@ yourself from source.
 **Linux AppImage**
 
 ```sh
-chmod +x "Font-Cipher-1.3.0-linux-x86_64.AppImage"
-"./Font-Cipher-1.3.0-linux-x86_64.AppImage"
+chmod +x "Font-Cipher-1.4.0-linux-x86_64.AppImage"
+"./Font-Cipher-1.4.0-linux-x86_64.AppImage"
 ```
 
 If FUSE is unavailable, add `--appimage-extract-and-run`.
@@ -70,18 +70,18 @@ If FUSE is unavailable, add `--appimage-extract-and-run`.
 **Debian / Ubuntu**
 
 ```sh
-sudo apt install "./Font-Cipher-1.3.0-linux-amd64.deb"
+sudo apt install "./Font-Cipher-1.4.0-linux-amd64.deb"
 ```
 
 **Fedora / RHEL**
 
 ```sh
-sudo dnf install "./Font-Cipher-1.3.0-linux-x86_64.rpm"
+sudo dnf install "./Font-Cipher-1.4.0-linux-x86_64.rpm"
 ```
 
 **Windows**
 
-Run `Font-Cipher-Setup-1.3.0.exe` and follow the installer. The portable
+Run `Font-Cipher-Setup-1.4.0.exe` and follow the installer. The portable
 executable needs no installation.
 
 On Linux and Windows, closing the window hides the app to the system tray. Click
@@ -113,7 +113,7 @@ headers, footers and some advanced layout are not carried over. Save legacy
 **AppImage will not start (FUSE missing)**
 
 ```sh
-"./Font-Cipher-1.3.0-linux-x86_64.AppImage" --appimage-extract-and-run
+"./Font-Cipher-1.4.0-linux-x86_64.AppImage" --appimage-extract-and-run
 ```
 
 **No tray icon on Linux** — install StatusNotifier/AppIndicator support for your

@@ -35,7 +35,7 @@ body.desktop{padding-bottom:8px}
 .signal{width:6px;height:6px;border-radius:50%;background:var(--accent)}
 
 /* Tabs as hardware keys */
-.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:22px 20px 0}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:22px 20px 0}
 .tabs [role=tab]{position:relative;min-height:42px;border:1px solid var(--ink);border-radius:6px;background:var(--paper);color:var(--ink);font:11px var(--mono);letter-spacing:.12em;text-transform:uppercase;cursor:pointer;padding:0}
 .tabs [role=tab] .n{position:absolute;top:5px;left:7px;font-size:8px;letter-spacing:0;opacity:.55}
 .tabs [role=tab]:hover:not([aria-selected=true]){background:var(--hover)}

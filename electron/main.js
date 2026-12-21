@@ -164,6 +164,25 @@ async function runInteractionTest(win, pdfBase64, typeface) {
       hasBidi: /[\\u2066\\u202E\\u202C\\u2069]/.test($("social-output").textContent)
     };
 
+    $("tab-markdown").click();
+    const mdFile = new File(
+      ["# Title\n\nHello world with \`const x = 1;\` and [link](https://example.com/a)."],
+      "smoke.md",
+      { type: "text/markdown" }
+    );
+    const mdTransfer = new DataTransfer();
+    mdTransfer.items.add(mdFile);
+    $("md-file").files = mdTransfer.files;
+    $("md-file").dispatchEvent(new Event("change", { bubbles: true }));
+    await waitFor(() => $("status").textContent.includes("Loaded smoke.md"));
+    $("md-cipher").click();
+    report.markdown = {
+      status: $("status").textContent,
+      summary: $("md-summary").textContent,
+      visible: !$("md-result").hidden,
+      composeHidden: $("compose").hidden
+    };
+
     $("tab-pdf").click();
     if (${JSON.stringify(typeface ?? "")}) {
       $("pdf-typeface").value = ${JSON.stringify(typeface ?? "")};
@@ -256,7 +275,7 @@ function createMainWindow() {
           wordmarkLoaded: document.fonts.check('20px "Font Cipher Wordmark"'),
           height: document.documentElement.scrollHeight,
           width: document.documentElement.scrollWidth,
-          panels: ["social", "web", "pdf"].map((name) => ({
+          panels: ["social", "web", "markdown", "pdf"].map((name) => ({
             name,
             hidden: document.getElementById("panel-" + name)?.hidden
           }))

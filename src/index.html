@@ -31,12 +31,13 @@
 </div>
 <header class="masthead">
   <h1 class="wordmark">FONT CIPHER.</h1>
-  <span class="tag"><span class="version">v1.3.0 &middot; Desktop</span><span class="signal" aria-hidden="true"></span></span>
+  <span class="tag"><span class="version">v1.4.0 &middot; Desktop</span><span class="signal" aria-hidden="true"></span></span>
 </header>
 <div class="tabs" role="tablist" aria-label="Where you’re publishing">
   <button id="tab-social" role="tab" type="button" aria-selected="false" aria-controls="panel-social" tabindex="-1"><span class="n" aria-hidden="true">01</span>Social</button>
   <button id="tab-web" role="tab" type="button" aria-selected="true" aria-controls="panel-web"><span class="n" aria-hidden="true">02</span>Web</button>
-  <button id="tab-pdf" role="tab" type="button" aria-selected="false" aria-controls="panel-pdf" tabindex="-1"><span class="n" aria-hidden="true">03</span>PDF</button>
+  <button id="tab-markdown" role="tab" type="button" aria-selected="false" aria-controls="panel-markdown" tabindex="-1"><span class="n" aria-hidden="true">03</span>Markdown</button>
+  <button id="tab-pdf" role="tab" type="button" aria-selected="false" aria-controls="panel-pdf" tabindex="-1"><span class="n" aria-hidden="true">04</span>PDF</button>
 </div>
 <main>
   <section id="compose" class="card">
@@ -130,6 +131,37 @@
         <p class="hint">To host it yourself: upload the font and add the CSS to your stylesheet, or use Copy CSS alone (the font is inside it). Then paste the text into an element with the class.</p>
       </div>
     </details>
+  </section>
+
+  <section id="panel-markdown" class="card panel" role="tabpanel" aria-labelledby="tab-markdown" hidden>
+    <details class="howto">
+      <summary><span><span class="q" aria-hidden="true">?</span>How to use</span><span class="plus" aria-hidden="true"></span></summary>
+      <ol>
+        <li><span>Drop a <code>.md</code> file below, or choose one, then press <strong>Cipher Markdown</strong>.</span></li>
+        <li><span>Copy or save the ciphered file. Code blocks, inline code, links, images and Markdown syntax stay exactly the same.</span></li>
+        <li><span>To edit it later, drop the ciphered <code>.md</code> file again and press <strong>Recover Markdown</strong>.</span></li>
+      </ol>
+    </details>
+    <p class="lede">For <strong>GitHub, gists and Markdown sites</strong>. No custom font needed: prose is ciphered with lookalike letters and invisible markers.</p>
+    <label class="toggle"><input id="md-cipher-headings" type="checkbox"> <span>Cipher headings too (changes link anchors)</span></label>
+    <label class="toggle"><input id="md-cipher-alt" type="checkbox"> <span>Cipher image alt text too</span></label>
+    <label class="toggle"><input id="md-plain-text" type="checkbox" checked> <span>Plain-text friendly (no bidi reversal)</span></label>
+    <p class="hint">Plain-text friendly keeps the source readable in editors; preview still renders normally. Uncheck it for stronger obfuscation. Headings and image descriptions stay untouched unless you opt in; code and links are always untouched.</p>
+    <label id="md-drop" class="drop" for="md-file">
+      <span class="page-icon" aria-hidden="true"></span>
+      <span class="drop-title">Drop Markdown</span>
+      <span class="drop-sub">or <span class="drop-choose">choose a .md file</span></span>
+      <input id="md-file" type="file" accept=".md,.markdown,.mdown,.mkd,text/markdown,text/plain" class="sr-only">
+    </label>
+    <div class="button-row">
+      <button id="md-cipher" class="primary" type="button">Cipher Markdown</button>
+      <button id="md-recover" class="secondary" type="button">Recover Markdown</button>
+    </div>
+    <div id="md-result" class="result" hidden>
+      <p id="md-summary" class="display"></p>
+      <div class="button-row"><button id="md-copy" class="secondary" type="button">Copy ciphered Markdown</button><button id="md-save" class="primary" type="button">Save .md file</button></div>
+    </div>
+    <p class="hint">Every cipher is random. No password is needed: drop a ciphered file back here and press Recover Markdown. Keep your original source if you want an editable copy.</p>
   </section>
 
   <section id="panel-pdf" class="card panel" role="tabpanel" aria-labelledby="tab-pdf" hidden>

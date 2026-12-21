@@ -25,6 +25,7 @@ import { combineWithTemplate, remapFont, FONT_STYLES } from "../src/core/convers
 import { parseTemplate } from "../src/core/cipher-font.js";
 import { FONT_CHARACTERS } from "../src/core/font-characters.js";
 import { perturb } from "../src/core/perturbation.js";
+import { cipherMarkdown, decipherMarkdown, markdownRandom } from "../src/core/markdown.js";
 import { createVariationCode, parseVariationCode, variationFamily, variationRandom } from "../src/core/variation.js";
 import { readDocx, layoutDocx } from "../src/core/docx.js";
 import { protectPdf } from "../src/core/pdf-build.js";
@@ -443,6 +444,121 @@ function zip(files) {
   assert(!formContent.includes("Form XObject text to remove"), "form xobject text removed");
   assert(/\bl\b/.test(formContent) && /\bS\b/.test(formContent), "form xobject rules preserved");
   assert(protectedPdf.coverage.substituted > 10, "pdf overlay coverage");
+}
+
+{
+  const source = [
+    "---",
+    "title: Research note",
+    "---",
+    "",
+    "# Heading with **bold**",
+    "",
+    "Plain paragraph with https://example.com/plain and `const code = 1;`.",
+    "",
+    "- [x] Task with **bold** text",
+    "",
+    "> Quote with [link](https://example.com/a?q=1#frag).",
+    "",
+    "```js",
+    'const message = "Do not cipher this";',
+    "```",
+    "",
+    "![Alt text](https://example.com/image.png)",
+    "",
+    "Footnote[^note].",
+    "",
+    "[^note]: Footnote text with *italics*.",
+    "",
+    "[ref]: https://example.com/ref \"Title\"",
+    "",
+    "<!-- HTML comment -->",
+    ""
+  ].join("\n");
+
+  const a = cipherMarkdown(source, { passphrase: "hunter2" });
+  const b = cipherMarkdown(source, { passphrase: "hunter2" });
+  const c = cipherMarkdown(source, { passphrase: "other" });
+  assert(a === b, "markdown passphrase is deterministic");
+  assert(a !== c, "different passphrases produce different markdown");
+  assert(decipherMarkdown(a, { passphrase: "hunter2" }) === source, "markdown round trip");
+  let blocked = false;
+  try {
+    decipherMarkdown(a, { passphrase: "wrong" });
+  } catch {
+    blocked = true;
+  }
+  assert(blocked, "wrong passphrase rejected");
+  blocked = false;
+  try {
+    decipherMarkdown(a);
+  } catch {
+    blocked = true;
+  }
+  assert(blocked, "passphrase markdown requires a passphrase to recover");
+
+  const randomOut = cipherMarkdown(source);
+  assert(decipherMarkdown(randomOut) === source, "random markdown round trip");
+  assert(!/[\u2066\u2067\u2068\u2069\u202A-\u202E]/u.test(randomOut), "plain-text markdown has no bidi controls");
+  const bidiOut = cipherMarkdown(source, { plainText: false });
+  assert(/[⁦‮]/u.test(bidiOut), "strong markdown keeps bidi controls");
+  assert(decipherMarkdown(bidiOut) === source, "bidi markdown round trip");
+
+  for (const token of [
+    "title: Research note",
+    "https://example.com/plain",
+    "`const code = 1;`",
+    "const message = \"Do not cipher this\";",
+    "https://example.com/a?q=1#frag",
+    "![Alt text](https://example.com/image.png)",
+    "[^note]",
+    "[^note]:",
+    "[ref]: https://example.com/ref \"Title\"",
+    "<!-- HTML comment -->"
+  ]) {
+    assert(a.includes(token), `markdown protected token changed: ${token}`);
+  }
+
+  const withHeadings = cipherMarkdown(source, {
+    passphrase: "hunter2",
+    cipherHeadings: true,
+    cipherAlt: true
+  });
+  assert(!withHeadings.includes("# Heading with **bold**"), "headings can be ciphered");
+  assert(decipherMarkdown(withHeadings, { passphrase: "hunter2" }) === source, "opt-in markdown round trip");
+}
+
+{
+  const source = [
+    "# Reference",
+    "",
+    "See [Ada](https://example.com/ada) and <https://example.com/auto>.",
+    "",
+    "| --- | --- |",
+    "**",
+    "",
+    "```js",
+    "const x = 1;",
+    "```",
+    ""
+  ].join("\n");
+  const rand = markdownRandom("check");
+  const a = cipherMarkdown(source, { passphrase: "check" });
+  const b = cipherMarkdown(source, { passphrase: "check" });
+  assert(a === b, "markdown check passphrase is deterministic");
+  assert(markdownRandom()(1000) !== markdownRandom()(1000), "random markdown remains nondeterministic");
+  assert(typeof rand === "function", "markdown random helper");
+  assert(decipherMarkdown(a, { passphrase: "check" }) === source, "markdown check round trip");
+  for (const token of [
+    "# Reference",
+    "https://example.com/ada",
+    "<https://example.com/auto>",
+    "```js",
+    "const x = 1;",
+    "```"
+  ]) {
+    assert(a.includes(token), `markdown check protected token changed: ${token}`);
+  }
 }
 
 console.log("Font Cipher core tests passed");

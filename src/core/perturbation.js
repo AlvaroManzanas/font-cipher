@@ -24,7 +24,10 @@ export function graphemes(text) {
 const isSimple = (g) => SIMPLE.test(g) && !EMOJI.test(g);
 const isSwappable = (g) => isSimple(g) && !MIRRORED.test(g);
 
-export function perturb(text = "", { random = randomBelow, homoglyphs = true } = {}) {
+export function perturb(
+  text = "",
+  { random = randomBelow, homoglyphs = true, bidi = true } = {}
+) {
   if (typeof text !== "string") throw new TypeError("Text must be a string");
   if (!text) return "";
   const randInt = (min, max) => min + random(max - min + 1);
@@ -44,7 +47,7 @@ export function perturb(text = "", { random = randomBelow, homoglyphs = true } =
   let out = "";
   let i = 0;
   while (i < n) {
-    if (!isSwappable(orig[i])) {
+    if (!isSwappable(orig[i]) || !bidi) {
       out += gap[i] + subbed[i];
       i++;
       continue;

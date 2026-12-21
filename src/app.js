@@ -1,5 +1,6 @@
 import { bytesToBase64, base64ToBytes } from "./core/util.js";
 import { perturb } from "./core/perturbation.js";
+import { cipherMarkdown, decipherMarkdown } from "./core/markdown.js";
 import { createVariationCode, parseVariationCode } from "./core/variation.js";
 import { normalizeFontStyle, previewText } from "./core/conversion.js";
 import {
@@ -179,7 +180,7 @@ function showMode(next, focus = false) {
     panel.hidden = !active;
     if (active && focus) tab.focus();
   }
-  $("compose").hidden = next === "pdf";
+  $("compose").hidden = next === "pdf" || next === "markdown";
 }
 
 function selectMode(next, focus = false) {
@@ -351,6 +352,102 @@ async function saveFile({ data, encoding, defaultPath, filters, success, cancell
     return false;
   }
 }
+
+let markdownOutput = "";
+let markdownName = "ciphered.md";
+let markdownSource = "";
+
+function showMarkdownResult(text, name, summary) {
+  markdownOutput = text;
+  markdownName = name;
+  $("md-summary").textContent = summary;
+  $("md-result").hidden = false;
+}
+
+$("md-cipher").addEventListener("click", () => {
+  const source = markdownSource;
+  if (!source.trim()) {
+    $("status").textContent = "Drop or choose a Markdown file first.";
+    return;
+  }
+  try {
+    const ciphered = cipherMarkdown(source, {
+      cipherHeadings: $("md-cipher-headings").checked,
+      cipherAlt: $("md-cipher-alt").checked,
+      plainText: $("md-plain-text").checked
+    });
+    showMarkdownResult(
+      ciphered,
+      "ciphered.md",
+      `Ciphered ${count([...source].filter((character) => /[A-Za-z]/.test(character)).length)} letters. Code and links are unchanged.`
+    );
+    $("status").textContent = "Markdown ciphered. Copy it or save it as a .md file.";
+  } catch (error) {
+    $("status").textContent = `Couldn\u2019t cipher that Markdown: ${error.message}`;
+  }
+});
+
+$("md-recover").addEventListener("click", () => {
+  const source = markdownSource;
+  if (!source.trim()) {
+    $("status").textContent = "Drop or choose a ciphered Markdown file first.";
+    return;
+  }
+  try {
+    const recovered = decipherMarkdown(source);
+    showMarkdownResult(recovered, "recovered.md", "Recovered editable Markdown.");
+    $("status").textContent = "Markdown recovered. Copy it or save it as a .md file.";
+  } catch (error) {
+    $("status").textContent = `Couldn\u2019t recover that Markdown: ${error.message}`;
+  }
+});
+
+$("md-copy").addEventListener("click", () => {
+  if (!markdownOutput) return;
+  copy(markdownOutput, "Ciphered Markdown copied. Paste it into GitHub or your Markdown editor.");
+});
+
+$("md-save").addEventListener("click", () =>
+  saveFile({
+    data: markdownOutput,
+    encoding: "utf8",
+    defaultPath: markdownName,
+    filters: [{ name: "Markdown", extensions: ["md", "markdown", "mdown", "mkd"] }],
+    success: (filePath) => `Saved ${filePath}.`,
+    cancelled: "Not saved."
+  })
+);
+
+const isMarkdown = (file) =>
+  /\.(md|markdown|mdown|mkd)$/i.test(file.name) ||
+  /^(text\/(markdown|plain)|application\/octet-stream)$/.test(file.type);
+
+async function loadMarkdown(file) {
+  if (!file) return;
+  if (!isMarkdown(file)) {
+    $("status").textContent = "Choose a Markdown (.md) file.";
+    return;
+  }
+  try {
+    markdownSource = await file.text();
+    $("md-result").hidden = true;
+    $("status").textContent = `Loaded ${file.name}. Press Cipher or Recover Markdown.`;
+  } catch (error) {
+    $("status").textContent = `Couldn\u2019t read that file: ${error.message}`;
+  }
+}
+
+$("md-file").addEventListener("change", () => loadMarkdown($("md-file").files?.[0]));
+$("md-drop").addEventListener("dragover", (event) => {
+  event.preventDefault();
+  $("md-drop").classList.add("over");
+});
+$("md-drop").addEventListener("dragleave", () => $("md-drop").classList.remove("over"));
+$("md-drop").addEventListener("drop", (event) => {
+  event.preventDefault();
+  $("md-drop").classList.remove("over");
+  loadMarkdown(event.dataTransfer?.files[0]);
+});
 
 const EMBED_COPIED =
   "Embed code copied. Paste it into an HTML or code block. It shows as boxes in the editor; use Preview to see it.";
@@ -672,12 +769,14 @@ $("clear-confirm-button").addEventListener("click", async () => {
   try {
     removeKeys(RESULT_KEY, DRAFT_KEY);
     $("input").value = "";
+    markdownSource = "";
+    $("md-result").hidden = true;
     $("social-output").textContent = $("social-scraped").textContent = "";
     showCount("social-count");
     hideCopied();
     await render(undefined);
     closeClearConfirm(false);
-    if ($("compose").hidden) $("tab-pdf").focus();
+    if ($("compose").hidden) $(`tab-${readMode(MODE_KEY)}`).focus();
     else $("input").focus();
     $("status").textContent = "Cleared.";
   } catch (error) {
