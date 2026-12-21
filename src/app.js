@@ -355,7 +355,10 @@ async function saveFile({ data, encoding, defaultPath, filters, success, cancell
 
 let markdownOutput = "";
 let markdownName = "ciphered.md";
-let markdownSource = "";
+const markdownSource = () => $("md-source").value;
+const setMarkdownSource = (text) => {
+  $("md-source").value = text;
+};
 
 function showMarkdownResult(text, name, summary) {
   markdownOutput = text;
@@ -365,7 +368,7 @@ function showMarkdownResult(text, name, summary) {
 }
 
 $("md-cipher").addEventListener("click", () => {
-  const source = markdownSource;
+  const source = markdownSource();
   if (!source.trim()) {
     $("status").textContent = "Drop or choose a Markdown file first.";
     return;
@@ -388,7 +391,7 @@ $("md-cipher").addEventListener("click", () => {
 });
 
 $("md-recover").addEventListener("click", () => {
-  const source = markdownSource;
+  const source = markdownSource();
   if (!source.trim()) {
     $("status").textContent = "Drop or choose a ciphered Markdown file first.";
     return;
@@ -429,7 +432,9 @@ async function loadMarkdown(file) {
     return;
   }
   try {
-    markdownSource = await file.text();
+    setMarkdownSource(await file.text());
+    $("md-drop-file").textContent = file.name;
+    $("md-drop-file").hidden = false;
     $("md-result").hidden = true;
     $("status").textContent = `Loaded ${file.name}. Press Cipher or Recover Markdown.`;
   } catch (error) {
@@ -440,11 +445,13 @@ async function loadMarkdown(file) {
 $("md-file").addEventListener("change", () => loadMarkdown($("md-file").files?.[0]));
 $("md-drop").addEventListener("dragover", (event) => {
   event.preventDefault();
+  event.stopPropagation();
   $("md-drop").classList.add("over");
 });
 $("md-drop").addEventListener("dragleave", () => $("md-drop").classList.remove("over"));
 $("md-drop").addEventListener("drop", (event) => {
   event.preventDefault();
+  event.stopPropagation();
   $("md-drop").classList.remove("over");
   loadMarkdown(event.dataTransfer?.files[0]);
 });
@@ -769,7 +776,9 @@ $("clear-confirm-button").addEventListener("click", async () => {
   try {
     removeKeys(RESULT_KEY, DRAFT_KEY);
     $("input").value = "";
-    markdownSource = "";
+    setMarkdownSource("");
+    $("md-drop-file").textContent = "";
+    $("md-drop-file").hidden = true;
     $("md-result").hidden = true;
     $("social-output").textContent = $("social-scraped").textContent = "";
     showCount("social-count");

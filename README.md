@@ -28,16 +28,23 @@
 
 The app replaces the characters underneath your writing with a private cipher
 and draws the original letters back with a bundled font. Readers see normal
-text; copied text is a jumble. Three workflows are available:
+text; copied text is a jumble. Four workflows are available, ordered from lighter
+to stronger protection:
 
 - **Social** — copy protected text for LinkedIn, Substack, Facebook, X and
   similar sites.
+- **Markdown** — drop a `.md` file and cipher its prose for GitHub, gists and
+  Markdown sites. Code, links and Markdown syntax stay untouched. The result is
+  unreadable in text editors by default, with an opt-in **Plain-text friendly**
+  setting; dropping the ciphered file back in recovers the editable source
+  without a password.
 - **Web** — generate a self-contained HTML/CSS snippet and cipher font for pages
   you control.
 - **PDF** — drop in a PDF or Word (`.docx`) file and save a protected PDF.
   Existing PDFs keep their metadata, links, bookmarks, images, tables and rules.
 
-A system tray icon keeps the app available after the window is closed. Three
+The Markdown and PDF drop zones are compact and show the filename you loaded. A
+system tray icon keeps the app available after the window is closed. Three
 themes are included: Original, Arctic and Petal.
 
 ## Download
@@ -61,8 +68,8 @@ yourself from source.
 **Linux AppImage**
 
 ```sh
-chmod +x "Font-Cipher-1.4.0-linux-x86_64.AppImage"
-"./Font-Cipher-1.4.0-linux-x86_64.AppImage"
+chmod +x "Font-Cipher-1.4.1-linux-x86_64.AppImage"
+"./Font-Cipher-1.4.1-linux-x86_64.AppImage"
 ```
 
 If FUSE is unavailable, add `--appimage-extract-and-run`.
@@ -70,18 +77,18 @@ If FUSE is unavailable, add `--appimage-extract-and-run`.
 **Debian / Ubuntu**
 
 ```sh
-sudo apt install "./Font-Cipher-1.4.0-linux-amd64.deb"
+sudo apt install "./Font-Cipher-1.4.1-linux-amd64.deb"
 ```
 
 **Fedora / RHEL**
 
 ```sh
-sudo dnf install "./Font-Cipher-1.4.0-linux-x86_64.rpm"
+sudo dnf install "./Font-Cipher-1.4.1-linux-x86_64.rpm"
 ```
 
 **Windows**
 
-Run `Font-Cipher-Setup-1.4.0.exe` and follow the installer. The portable
+Run `Font-Cipher-Setup-1.4.1.exe` and follow the installer. The portable
 executable needs no installation.
 
 On Linux and Windows, closing the window hides the app to the system tray. Click
@@ -113,7 +120,7 @@ headers, footers and some advanced layout are not carried over. Save legacy
 **AppImage will not start (FUSE missing)**
 
 ```sh
-"./Font-Cipher-1.4.0-linux-x86_64.AppImage" --appimage-extract-and-run
+"./Font-Cipher-1.4.1-linux-x86_64.AppImage" --appimage-extract-and-run
 ```
 
 **No tray icon on Linux** — install StatusNotifier/AppIndicator support for your

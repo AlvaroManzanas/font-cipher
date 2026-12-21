@@ -26,6 +26,7 @@ import { parseTemplate } from "../src/core/cipher-font.js";
 import { FONT_CHARACTERS } from "../src/core/font-characters.js";
 import { perturb } from "../src/core/perturbation.js";
 import { cipherMarkdown, decipherMarkdown, markdownRandom } from "../src/core/markdown.js";
+import { HOMOGLYPHS } from "../src/core/constants.js";
 import { createVariationCode, parseVariationCode, variationFamily, variationRandom } from "../src/core/variation.js";
 import { readDocx, layoutDocx } from "../src/core/docx.js";
 import { protectPdf } from "../src/core/pdf-build.js";
@@ -499,10 +500,10 @@ function zip(files) {
 
   const randomOut = cipherMarkdown(source);
   assert(decipherMarkdown(randomOut) === source, "random markdown round trip");
-  assert(!/[\u2066\u2067\u2068\u2069\u202A-\u202E]/u.test(randomOut), "plain-text markdown has no bidi controls");
-  const bidiOut = cipherMarkdown(source, { plainText: false });
-  assert(/[⁦‮]/u.test(bidiOut), "strong markdown keeps bidi controls");
-  assert(decipherMarkdown(bidiOut) === source, "bidi markdown round trip");
+  assert(/[⁦‮]/u.test(randomOut), "default markdown is unreadable in plain-text editors");
+  const plainOut = cipherMarkdown(source, { plainText: true });
+  assert(!/[\u2066\u2067\u2068\u2069\u202A-\u202E]/u.test(plainOut), "plain-text markdown has no bidi controls");
+  assert(decipherMarkdown(plainOut) === source, "plain-text markdown round trip");
 
   for (const token of [
     "title: Research note",
@@ -559,6 +560,19 @@ function zip(files) {
   ]) {
     assert(a.includes(token), `markdown check protected token changed: ${token}`);
   }
+}
+
+{
+  const source = "aaaa aaaa aaaa aaaa aaaa aaaa aaaa aaaa aaaa aaaa";
+  const seeded = cipherMarkdown(source, { passphrase: "glyph-pool" });
+  const used = new Set([...seeded].filter((character) => HOMOGLYPHS.a.includes(character)));
+  assert(used.size === 1, "original cipher uses one lookalike per letter");
+  assert(decipherMarkdown(seeded, { passphrase: "glyph-pool" }) === source, "original cipher round trip");
+
+  const first = cipherMarkdown(source);
+  const second = cipherMarkdown(source);
+  assert(first !== second, "random invisible spacing changes on every run");
+  assert(decipherMarkdown(first) === source, "unreadable markdown round trip");
 }
 
 console.log("Font Cipher core tests passed");

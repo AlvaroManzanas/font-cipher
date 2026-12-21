@@ -180,7 +180,10 @@ async function runInteractionTest(win, pdfBase64, typeface) {
       status: $("status").textContent,
       summary: $("md-summary").textContent,
       visible: !$("md-result").hidden,
-      composeHidden: $("compose").hidden
+      composeHidden: $("compose").hidden,
+      fileLabel: $("md-drop-file").textContent,
+      sourceLength: $("md-source").value.length,
+      sharedInput: input.value
     };
 
     $("tab-pdf").click();

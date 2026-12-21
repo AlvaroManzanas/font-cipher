@@ -150,7 +150,7 @@ export function cipherMarkdown(source, options = {}) {
     passphrase: options.passphrase,
     cipherHeadings: Boolean(options.cipherHeadings),
     cipherAlt: Boolean(options.cipherAlt),
-    plainText: options.plainText !== false
+    plainText: options.plainText === true
   };
   const random = markdownRandom(settings.passphrase);
   const { front, body, tree } = parse(source);

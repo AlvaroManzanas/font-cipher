@@ -1,7 +1,7 @@
 {
   "name": "font-cipher",
   "productName": "Font Cipher",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "description": "The machine resistant font. Obscure your words for social, the web or PDF.",
   "homepage": "https://github.com/AlvaroManzanas/font-cipher",
   "main": "electron/main.js",

@@ -133,13 +133,15 @@ select{font-variant-numeric:tabular-nums}
 .toggle input{width:18px;height:18px;accent-color:var(--red)}
 
 /* PDF drop zone */
-.drop{display:grid;place-items:center;align-content:center;gap:8px;text-align:center;min-height:300px;border:1px dashed var(--ink);border-radius:10px;background:var(--paper);cursor:pointer;padding:20px}
+.drop{display:grid;place-items:center;align-content:center;gap:8px;text-align:center;min-height:210px;border:1px dashed var(--ink);border-radius:10px;background:var(--paper);cursor:pointer;padding:20px}
 .drop:hover,.drop.over{border-color:var(--red);border-style:solid}
 .drop:focus-within{outline:2px solid var(--red);outline-offset:2px}
 .drop.busy{opacity:.6;pointer-events:none}
 .page-icon{position:relative;width:36px;height:46px;border:1px solid var(--ink);border-radius:2px;margin-bottom:10px}
 .page-icon::after{content:"";position:absolute;top:6px;right:6px;width:6px;height:6px;border-radius:50%;background:var(--red)}
 .drop-title{font-size:21px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.drop-file{max-width:100%;overflow-wrap:anywhere;color:var(--ink);background:var(--hover);border:1px solid var(--ink);border-radius:999px;padding:4px 10px;font:11px/1.4 var(--mono)}
+.drop-file[hidden]{display:none}
 .drop-sub{color:var(--grey);font-size:11px}
 .drop-choose{text-decoration:underline}
 
@@ -154,7 +156,7 @@ footer{display:flex;align-items:center;justify-content:space-between;gap:12px;pa
 /* Full-page converter (pdf.html) */
 body.page{width:auto;min-height:100vh;display:flex;flex-direction:column}
 body.page main{width:100%;max-width:640px;margin:16px auto 0;flex:1;align-content:start}
-body.page .drop{min-height:220px}
+body.page .drop{min-height:154px}
 
 @media(prefers-color-scheme:dark){
   :root{color-scheme:dark;--paper:#141414;--ink:#f4efea;--grey:#9b958f;--muted:#b3ada7;--rule:#f4efea26;--display:#000;--display-ink:#f4efea;--display-border:#f4efea33;--hover:#f4efea14;--code:#a8a29c}
